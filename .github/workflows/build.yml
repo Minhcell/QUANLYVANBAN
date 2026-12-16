@@ -342,6 +342,11 @@ jobs:
           }
           EOF_SIGN
           tail -14 build.gradle
+      - name: Chèn khóa kích hoạt
+        env:
+          PUB: ${{ secrets.UNLOCK_PUBKEY }}
+          PUB_DEFAULT: ""
+        run: bash "$GITHUB_WORKSPACE/tools/unlock/inject.sh"
       - name: Build APK (tự thử lại nếu mạng tải Gradle chậm)
         working-directory: mobile/android
         run: |
