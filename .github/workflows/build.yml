@@ -257,6 +257,11 @@ jobs:
       - name: Cài thư viện
         working-directory: desktop
         run: npm install
+      - name: Chèn khóa kích hoạt (exe)
+        env:
+          PUB: ${{ secrets.UNLOCK_PUBKEY }}
+          PUB_DEFAULT: "BBEKRpBYPPtPeG9028ZstI0jEN2uyJQLXt3OY2z8OAfzcpvq0N63CyuYIjtTgKPDDOtgO9Az3hpNJgHwRZ112uA"
+        run: node tools/unlockpc/inject-electron.js desktop TimKiemVanBan "Tìm Kiếm Văn Bản"
       - name: Build file exe
         working-directory: desktop
         env:
